@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,mathpazo,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=11mm,footskip=12mm]{geometry}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{162C42}
+\definecolor{teal}{HTML}{006660}
+\definecolor{gray}{HTML}{486276}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Óscar Carlos de la Cuesta López},pdftitle={The complete column s(10,n) of Pikhurko's sumset function}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gray}Additive combinatorics\quad / \quad Computational note}
+\fancyhead[R]{\small\sffamily\color{teal}OSCOV\enspace 0.6}
+\fancyfoot[L]{\small\sffamily\color{gray}Preprint\quad / \quad 17 December 2026}
+\fancyfoot[R]{\small\sffamily\color{gray}Ó. C. de la Cuesta López\qquad \textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[2]{\par\noindent{\color{teal}\sffamily\bfseries\Large #1\quad}{\color{navy}\Large\bfseries #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\captext}[1]{\par{\color{gray}\small #1\par}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\entry}[2]{\par\hangindent=1.8em\noindent\makebox[1.8em][l]{[#1]}#2}
+\newcommand{\bbZ}{\mathbf{Z}}
+\begin{document}
+\color{navy}\raggedbottom
+{\fontsize{24}{28}\selectfont\bfseries The complete column $s(10,n)$ of\\Pikhurko's sumset function\par}
+{\large\color{teal}Exact values and computer-assisted proofs in Lean 4\par}
+\medskip
+{\large Óscar Carlos de la Cuesta López\par}
+\bigskip
+\textbf{Abstract.} We determine the maximum number of distinct pair sums of ten
+different integers in $\{1,\ldots,n\}$ for every $n\ge10$, allowing an element to
+be paired with itself. The first intervals permitting 52, 53 and 54 sums have
+40, 47 and 51 positions. At 47 and 51 the maximizing set is unique up to
+reflection. We classify the maximizers for $47\le n\le54$ and identify when
+two further repetition patterns first occur. A Lean 4 proof using native
+evaluation covers the entire column. A separate enumeration checks the finite data.
+
+\medskip
+\sect{1}{The finite problem}
+For $[n]=\{1,\ldots,n\}$ define, following Pikhurko [1],
+\[
+ s(k,n)=\max_{\substack{X\subseteq[n]\\|X|=k}}|X+X|,
+ \qquad X+X=\{x+y:x,y\in X\}.
+\]
+Write $T_k=k(k+1)/2$ and $\delta(X)=T_k-|X+X|$ when $|X|=k$.
+Each sum represented by $r$ unordered pairs contributes $r-1$ to the loss
+$\delta$. A diagonal pair $x+x$ counts once.
+
+\textbf{Theorem 1.} For every integer $n\ge10$ the following table gives $s(10,n)$.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$n$ & 10--21 & 22 & 23--24 & 25--26 & 27--29\\
+$s(10,n)$ & $2n-1$ & 41 & 43 & 45 & 47\\
+\midrule
+$n$ & 30 & 31--39 & 40--46 & 47--50 & 51--55\\
+$s(10,n)$ & 49 & 51 & 52 & 53 & 54\\
+\midrule
+\multicolumn{6}{@{}l}{For every $n\ge56$, \quad $s(10,n)=55$.}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Let $D_d(k)$ be the minimum diameter $\max X-\min X$ among $k$-element
+integer sets with $\delta(X)\le d$. Translating the minimum to 1 shows that
+$D_d(k)+1$ is the least $n$ such that $s(k,n)\ge T_k-d$. In particular,
+\[
+ D_3(10)=39,\qquad D_2(10)=46,\qquad D_1(10)=50.
+\]
+\textbf{Prior work.} A published computational table [2] covers $n\le37$.
+The case $D_0(10)=55$ is the classical ten-mark Golomb ruler [3].
+Bounding the total loss differs from bounding each sum's multiplicity [4].
+Erdős problem 840 [5] motivated the calculation. The results are finite
+and imply no improvement to the asymptotic bounds. We make no priority claim.
+
+\newpage
+\sect{2}{What repeats at the minimum?}
+\textbf{Theorem 2.}
+In $[47]$ exactly two ten-element sets have 53 distinct sums.
+They are $A$ and $48-A$. In $[51]$ exactly two have 54 distinct sums.
+They are $F$ and $52-F$, where
+\[
+\begin{aligned}
+ A&=\{1,2,8,12,28,30,33,42,45,47\},\\
+ F&=\{1,2,5,13,19,29,42,44,49,51\}.
+\end{aligned}
+\]
+Here $a-X$ denotes $\{a-x:x\in X\}$. In either case both endpoints
+are necessary. Omitting either would allow translation into a shorter
+interval, contrary to Theorem 1. The proof that no other sets occur is in Section 3.
+
+\medskip
+\includegraphics[width=\linewidth]{pairs.pdf}
+\captext{\textbf{Figure 1.} Each mark is one integer. Arcs join the pairs representing the unique repeated sum in each set. The arcs in each row share a midpoint.}
+\medskip
+The only repetition in $A$ is $28+47=30+45=33+42=75$.
+In $F$ it is $42+51=44+49=93$.
+These give two further questions about the shortest possible diameter.
+
+\sub{Two separate double sums}
+A loss of two can be a single triple or two doubles. At diameter 46
+both minimizers have a triple. At diameter 47 the set
+\[
+ E=\{1,2,5,13,26,31,32,41,46,48\}
+\]
+has precisely the two repetitions $1+32=2+31$ and $26+46=31+41$.
+Thus the minimum diameter for a ten-element set with two double sums and all other sums unique is \textbf{47}.
+
+\sub{A double sum using the diagonal}
+For loss one, a repeated sum involving $y+y$ occurs exactly when
+$X$ contains a three-term progression $x<y<z$ with $x+z=2y$.
+None of the 36 sets with 54 sums in $[54]$ contains such a progression.
+The set
+\[
+ H=\{1,3,5,10,25,26,38,44,52,55\}
+\]
+has the single repetition $1+5=3+3$. The minimum diameter under this
+extra condition is therefore \textbf{54}. The example $H-1$ already appears
+in a 2025 computation [6]. The lower bound here uses the full classification in $[54]$.
+
+\newpage
+\sect{3}{Proof of the column and classification}
+\textbf{Small intervals.} For each last element $y\le30$, start with $\{y\}$
+and choose the other nine elements from $[y-1]$. At every complete leaf,
+Lean checks that the score is at most the proposed value for $y$. This
+suffices for any $n\le30$ containing the set, since the proposed values are
+nondecreasing. Explicit witnesses in \code{Lower.lean} attain all 21 bounds.
+
+\sub{Pruning larger searches}
+If $Y$ has $m$ elements and $x\notin Y$, adding $x$ creates $m+1$ pairs,
+including $x+x$, hence at most $m+1$ new sums. Thus
+\[
+ \delta(Y\cup\{x\})-\delta(Y)
+   = m+1-\bigl(|(Y\cup\{x\})+(Y\cup\{x\})|-|Y+Y|\bigr)\ge 0.
+\]
+A partial set on a path to $t$ or more sums from ten elements must satisfy
+$\delta(Y)\le55-t$. For each endpoint $b$ below, shift candidates to have
+maximum $b$. Translating by $h$ adds $2h$ to every sum and preserves the score.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrl@{}}
+\toprule
+$b$ & $t$ & Allowed loss & Required property of every surviving leaf\\
+\midrule
+39 & 52 & 3 & No leaf survives\\
+50 & 53 & 2 & The leaf belongs to a list of 258 sets\\
+54 & 54 & 1 & The leaf belongs to a list of 36 sets\\
+55 & 55 & 0 & No leaf survives\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Begin with $Y=\{b\}$, next integer $j=b-1$, and $r=9$ places to fill.
+Discard a node if $j<r$ or its loss exceeds $55-t$. At $r=0$, check the
+required property. Otherwise visit both children
+\[
+ (j-1,r-1,Y\cup\{j\}) \quad\text{and}\quad (j-1,r,Y).
+\]
+Each completion contains $j$ or omits it. Induction on $j$ and monotonicity
+of loss guarantee coverage. For the two nonempty lists Lean checks that
+the rows are distinct, legal and have exactly $t$ sums. Each row omitting
+1 must have its unit left translate in the same list. Repeating this step
+recovers every translate within $[b]$. Filtering by maximum element gives
+the counts in Section 4, including the two pairs in Theorem 2.
+
+\sub{Attainment and saturation}
+The smallest maxima in the two lists are 47 and 51. The sets
+\[
+ \{1,2,4,9,13,19,23,28,30,31\},\qquad \{1,3,4,9,21,26,27,29,36,40\}
+\]
+attain 51 and 52 sums at $n=31$ and $40$, respectively. Sets $A$ and $F$ give
+the next two bounds. Finally $\{1,2,7,11,24,27,35,42,54,56\}$ attains all
+55 sums for every $n\ge56$, the universal pair bound. This proves Theorem 1.
+\newpage
+\sect{4}{Counts and reflection classes}
+Let $C_t(n)$ count all ten-element subsets of $[n]$ with exactly $t$ sums.
+Distinct translates are counted separately.
+Let $U_t(n)$ count classes with $t$ sums and diameter exactly $n-1$ up to translation
+and reflection. The two multiplicity columns apply only to $t=53$.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$n$ & $t$ & $C_t(n)$ & One triple & Two doubles & $U_t(n)$\\
+\midrule
+47 & 53 & 2 & 2 & 0 & 1\\
+48 & 53 & 20 & 14 & 6 & 8\\
+49 & 53 & 72 & 42 & 30 & 17\\
+50 & 53 & 258 & 134 & 124 & 67\\
+\midrule
+51 & 54 & 2 & --- & --- & 1\\
+52 & 54 & 6 & --- & --- & 1\\
+53 & 54 & 14 & --- & --- & 2\\
+54 & 54 & 36 & --- & --- & 7\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{\textbf{Table 1.} Lean checks the counts and multiplicity profiles. The final column follows from the argument below and is checked separately by enumeration.}
+
+\sub{A symmetry argument}
+In a centrally symmetric set of $k$ integers, pairing each element with
+its reflection gives $\lceil k/2\rceil$ unordered pairs with the same sum,
+including the central diagonal if $k$ is odd. Such a set loses at least
+$\lceil k/2\rceil-1$ sums. In particular, a ten-element set with at least
+52 sums has two distinct orientations after normalizing its minimum to 1.
+
+Each orientation of diameter $m-1$ fits in $[n]$ in $n-m+1$ positions.
+For fixed $t\ge52$ we obtain
+\[
+ C_t(n)=2\sum_{m=1}^n(n-m+1)U_t(m),\qquad
+ U_t(n)=\frac{C_t(n)-2C_t(n-1)+C_t(n-2)}{2}
+\]
+for $n\ge 2$, taking $C_t(0)=0$. Thus the 258 sets at $n=50$ give
+$1+8+17+67=93$ classes in all, of which 67 have full diameter 49.
+At $n=54$, the 36 sets with 54 sums give 11 classes.
+
+\sub{Comparison with smaller sets}
+The following diameters are supplementary computations. For all 28 entries,
+requiring loss exactly $d$ gives the same minimum as allowing loss at most $d$.
+With $\min X=0$, the numbers of minimizers can differ. The $d=0$ row is known [3].
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+$D_d(k)$ & $k=4$ & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$d=0$ & 6 & 11 & 17 & 25 & 34 & 44 & 55\\
+$d=1$ & 4 & 8 & 13 & 21 & 28 & 40 & 50\\
+$d=2$ & 4 & 6 & 10 & 16 & 25 & 35 & 46\\
+$d=3$ & 3 & 6 & 10 & 14 & 19 & 29 & 39\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\newpage
+\sect{5}{Verification and provenance}
+\sub{Formal scope}
+Run \code{lake build} in \code{lean/} with Lean 4.19.0. The predicate
+\code{Legal} represents each subset by its unique increasing list.
+The theorems \code{mem\_sumset} and \code{nodup\_sumset} identify the score with
+the cardinality of the sumset, and \code{sync} connects this specification
+to a pair of bit masks. The search uses exact natural numbers.
+
+The theorem \code{Oscov.complete\_column} states attainment and the upper
+bound for every $n\ge10$. See also \code{thresholds} and \code{two\_threshold\_pairs}.
+The interval statements use $n$ positions. The diameter statements
+follow by translating to minimum 1. Each of \code{S53} and \code{S54}
+provides \code{complete} and \code{sizes}. The additional restrictions in
+Section 2 correspond to \code{S53.firstDoubleDouble} and \code{S54.firstAP}.
+
+\textbf{Trust assumptions.} The witness scores and filtered list sizes use
+kernel reduction. Exhaustive search, validation of the lists and some
+multiplicity tests use \code{native\_decide}. The main theorems thus rely on
+\code{Lean.ofReduceBool} and the native compiler. Of 92 declared theorems,
+42 depend on that axiom directly or transitively. The archive includes
+the statements and per-theorem axiom report.
+
+\sub{Supplementary checks}
+Run \code{verify.py}, \code{diameters.py} and \code{column.py} in \code{checks/}
+to reproduce the tables. A C++ enumeration with no pruning by score
+visits all $\binom{54}{9}=5{,}317{,}936{,}260$ ten-element sets with minimum 1
+in $[55]$. A second enumeration counts representations in a different
+order. Python compares the selected rows, checks histogram totals
+and first moments, and compares the two Lean catalogs.
+The count of 104 sets scoring 54 in $[55]$ is computational.
+In $[56]$, 322 sets score exactly 54 and two score 55. The total of 324
+therefore counts sets scoring \emph{at least} 54. The smaller-$k$ comparisons and symmetry
+argument are also outside the Lean development.
+
+\sub{Contributions}
+Óscar Carlos de la Cuesta López initiated the project and selected the
+research direction. \mbox{OpenAI} Codex (GPT-6) developed the implementations
+and Lean proofs, ran the checks, searched for references and drafted the
+text. This version awaits independent human review.
+
+\sub{References}
+{\small\setlength{\parskip}{3.3pt}
+\entry{1}{O. Pikhurko, \href{https://doi.org/10.1016/j.disc.2006.05.003}{Dense edge-magic graphs and thin additive bases}, \emph{Discrete Mathematics} 306 (2006), 2097--2107, Section 2.}
+\entry{2}{Erdős Problem a Day, \href{https://www.erdosproblemaday.com/report/840}{working report on problem 840}, finite tables updated 12 August 2026.}
+\entry{3}{OEIS Foundation, \href{https://oeis.org/A003022}{A003022}, length of a shortest Golomb ruler with $k$ marks.}
+\entry{4}{L. Habsieger and A. Plagne, \href{https://arxiv.org/abs/1609.02771}{A numerical note on upper bounds for $B_2[g]$ sets}, arXiv:1609.02771 (2016).}
+\entry{5}{T. F. Bloom, \href{https://www.erdosproblems.com/840}{Erdős Problems, problem 840}, accessed 17 December 2026.}
+\entry{6}{jeamy.tngl.sh, \href{https://tangled.org/jeamy.tngl.sh/golomb2025/commit/a908ae8e88f1adbdbaf2edc5258b375ce29f549b}{golomb2025, commit a908ae8e}, file \code{rust/out/GOL\_n10\_mp.txt}, 2025.}
+}
+\end{document}

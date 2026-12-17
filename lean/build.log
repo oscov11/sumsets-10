@@ -1,0 +1,88 @@
+✔ [2/38] Built Search
+✔ [3/38] Built Search:c.o
+✔ [4/38] Built Search:shared
+✔ [5/38] Built Search55
+✔ [6/38] Built Search30
+✔ [7/38] Built Small
+✔ [8/38] Built Search54
+✔ [9/38] Built Search55:c.o
+✔ [10/38] Built Search30:c.o
+✔ [11/38] Built Small:c.o
+✔ [12/38] Built Small:shared
+✔ [13/38] Built Search55:shared
+✔ [14/38] Built Search30:shared
+✔ [15/38] Built Meaning
+✔ [16/38] Built Search54:c.o
+✔ [17/38] Built Search54:shared
+✔ [18/38] Built Sound
+✔ [19/38] Built Sound54
+✔ [20/38] Built Search53
+✔ [21/38] Built Proof
+✔ [22/38] Built AnyOrder
+✔ [23/38] Built Common
+✔ [24/38] Built Search53:c.o
+✔ [25/38] Built Search53:shared
+✔ [26/38] Built Sound53
+ℹ [27/38] Built Low
+info: ././././Low.lean:4:0: 'Oscov.below' depends on axioms: [propext, Lean.ofReduceBool]
+ℹ [28/38] Built Exhaust55
+info: ././././Exhaust55.lean:4:0: 'Oscov.exhaust55' depends on axioms: [propext, Lean.ofReduceBool]
+ℹ [29/38] Built Exhaust30
+info: ././././Exhaust30.lean:4:0: 'Oscov.checkSmall' depends on axioms: [propext, Lean.ofReduceBool]
+✔ [30/38] Built Lower
+ℹ [31/38] Built Exhaust54
+info: ././././Exhaust54.lean:4:0: 'Oscov.S54.computation' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+ℹ [32/38] Built Result54
+info: ././././Result54.lean:142:0: 'Oscov.S54.first54' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result54.lean:143:0: 'Oscov.S54.onlyTwo' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result54.lean:144:0: 'Oscov.S54.previous' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result54.lean:145:0: 'Oscov.S54.plateau54' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result54.lean:146:0: 'Oscov.S54.sizes' does not depend on any axioms
+info: ././././Result54.lean:147:0: 'Oscov.S54.complete' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result54.lean:148:0: 'Oscov.S54.anyOrder' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result54.lean:149:0: 'Oscov.S54.hitF' depends on axioms: [propext, Quot.sound]
+info: ././././Result54.lean:150:0: 'Oscov.S54.hitG' depends on axioms: [propext, Quot.sound]
+info: ././././Result54.lean:151:0: 'Oscov.S54.doubleF' depends on axioms: [propext, Quot.sound]
+info: ././././Result54.lean:152:0: 'Oscov.S54.doubleG' depends on axioms: [propext, Quot.sound]
+info: ././././Result54.lean:153:0: 'Oscov.S54.reflected' does not depend on any axioms
+info: ././././Result54.lean:154:0: 'Oscov.S54.hitH' depends on axioms: [propext, Quot.sound]
+info: ././././Result54.lean:155:0: 'Oscov.S54.firstAP' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [33/38] Built Upper
+info: ././././Upper.lean:96:0: 'Oscov.upper55' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Upper.lean:97:0: 'Oscov.cap55' depends on axioms: [propext, Quot.sound]
+info: ././././Upper.lean:98:0: 'Oscov.hitRuler' depends on axioms: [propext, Quot.sound]
+info: ././././Upper.lean:99:0: 'Oscov.saturated' depends on axioms: [propext, Quot.sound]
+ℹ [34/38] Built Exhaust53
+info: ././././Exhaust53.lean:4:0: 'Oscov.S53.computation' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+ℹ [35/38] Built Result53
+info: ././././Result53.lean:193:0: 'Oscov.S53.hitD' depends on axioms: [propext, Quot.sound]
+info: ././././Result53.lean:194:0: 'Oscov.hitC' depends on axioms: [propext, Quot.sound]
+info: ././././Result53.lean:195:0: 'Oscov.hitA' depends on axioms: [propext, Quot.sound]
+info: ././././Result53.lean:196:0: 'Oscov.S53.exactLow' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result53.lean:197:0: 'Oscov.S53.exactMid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result53.lean:198:0: 'Oscov.S53.exactHigh' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result53.lean:199:0: 'Oscov.S53.anyOrder' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result53.lean:200:0: 'Oscov.S53.complete' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Result53.lean:201:0: 'Oscov.S53.sizes' does not depend on any axioms
+ℹ [36/38] Built Patterns
+info: ././././Patterns.lean:27:0: 'Oscov.S53.tripleA' depends on axioms: [propext, Quot.sound]
+info: ././././Patterns.lean:28:0: 'Oscov.S53.tripleB' depends on axioms: [propext, Quot.sound]
+info: ././././Patterns.lean:29:0: 'Oscov.S53.breakdown' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+info: ././././Patterns.lean:30:0: 'Oscov.S53.rigidity' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Patterns.lean:42:0: 'Oscov.S53.hitE' depends on axioms: [propext, Quot.sound]
+info: ././././Patterns.lean:43:0: 'Oscov.S53.firstDoubleDouble' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [37/38] Built Main
+info: ././././Main.lean:58:0: 'Oscov.mem_sumset' depends on axioms: [propext, Quot.sound]
+info: ././././Main.lean:59:0: 'Oscov.nodup_sumset' depends on axioms: [propext, Quot.sound]
+info: ././././Main.lean:60:0: 'Oscov.sync' depends on axioms: [propext, Quot.sound]
+info: ././././Main.lean:61:0: 'Oscov.translate_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Main.lean:62:0: 'Oscov.growth' depends on axioms: [propext, Quot.sound]
+info: ././././Main.lean:63:0: 'Oscov.interval' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:64:0: 'Oscov.bound_unordered' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:65:0: 'Oscov.thresholds' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:66:0: 'Oscov.two_threshold_pairs' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:67:0: 'Oscov.S53.firstDoubleDouble' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:68:0: 'Oscov.S54.firstAP' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:98:0: 'Oscov.column' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Main.lean:99:0: 'Oscov.complete_column' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Build completed successfully.

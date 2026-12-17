@@ -1,0 +1,143 @@
+Oscov.length_sub {L M : List Nat} (h : L.Nodup) (hs : L ⊆ M) : L.length ≤ M.length
+Oscov.monotone {L M : List Nat} (h : L ⊆ M) : Oscov.score L ≤ Oscov.score M
+Oscov.order_free {L M : List Nat} (p : L.Perm M) : Oscov.score L = Oscov.score M
+Oscov.sort_legal (n : Nat) (X : List Nat) (size : X.length = 10) (distinct : X.Nodup)
+  (bounds : ∀ (x : Nat), x ∈ X → 1 ≤ x ∧ x ≤ n) : ∃ Y, Y.Perm X ∧ Oscov.Legal n Y
+Oscov.hitC : Oscov.score Oscov.C = 52
+Oscov.translate_score (X : List Nat) (k : Nat) : Oscov.score X = Oscov.score (List.map (fun x => x + k) X)
+Oscov.shift_score (X : List Nat) : Oscov.score X ≤ Oscov.score (List.map Nat.succ X)
+Oscov.splitLast {X : List Nat} (h : X.length = 10) : ∃ ys y, X = ys.reverse ++ [y]
+Oscov.weaken {n m : Nat} {X : List Nat} (h : Oscov.Legal n X) (p : n ≤ m) : Oscov.Legal m X
+Oscov.checkSmall : (List.range 31).all Oscov.lastCheck = true
+Oscov.S53.computation : Oscov.S53.check 49 9 [50] (Oscov.accum [50]) = true
+Oscov.S54.computation : Oscov.S54.check 53 9 [54] (Oscov.accum [54]) = true
+Oscov.exhaust55 : Oscov.search55 54 9 [55] (Oscov.accum [55]) = true
+Oscov.below : Oscov.small 38 9 [39] (Oscov.accum [39]) = true
+Oscov.scan_sound (cap b : Nat) (ys xs : List Nat) (h : Oscov.Fits b ys)
+  (ok : Oscov.scan30 cap b ys.length xs (Oscov.accum xs) = true) : Oscov.score (ys.reverse ++ xs) ≤ cap
+Oscov.small_mono (a b : Nat) (le : a ≤ b) : Oscov.smallBound a ≤ Oscov.smallBound b
+Oscov.small_upper (n : Nat) (hi : n ≤ 30) (X : List Nat) (h : Oscov.Legal n X) : Oscov.score X ≤ Oscov.smallBound n
+Oscov.low_hits (i : Nat) :
+  i ∈ List.range 21 →
+    Oscov.Legal (i + 10) (Oscov.lowerWitness (i + 10)) ∧
+      Oscov.score (Oscov.lowerWitness (i + 10)) = Oscov.smallBound (i + 10)
+Oscov.lower (n : Nat) (lo : 10 ≤ n) (hi : n ≤ 30) : Oscov.Exact n (Oscov.smallBound n)
+Oscov.interval (n : Nat) (lo : 31 ≤ n) (hi : n ≤ 54) : Oscov.Exact n (Oscov.bound n)
+Oscov.bound_unordered (n : Nat) (lo : 31 ≤ n) (hi : n ≤ 54) (X : List Nat) (size : X.length = 10) (distinct : X.Nodup)
+  (bounds : ∀ (x : Nat), x ∈ X → 1 ≤ x ∧ x ≤ n) : Oscov.score X ≤ Oscov.bound n
+Oscov.thresholds : Oscov.First 40 52 ∧ Oscov.First 47 53 ∧ Oscov.First 51 54
+Oscov.two_threshold_pairs :
+  (∀ (X : List Nat), Oscov.Legal 47 X → (Oscov.score X = 53 ↔ X = Oscov.A ∨ X = Oscov.B)) ∧
+    (∀ (X : List Nat), Oscov.Legal 51 X → (Oscov.score X = 54 ↔ X = Oscov.S54.F ∨ X = Oscov.S54.G)) ∧
+      (List.map (fun x => 48 - x) Oscov.A).reverse = Oscov.B ∧
+        (List.map (fun x => 52 - x) Oscov.S54.F).reverse = Oscov.S54.G
+Oscov.column (n : Nat) (lo : 10 ≤ n) : Oscov.Exact n (Oscov.s10 n)
+Oscov.complete_column (n : Nat) (lo : 10 ≤ n) :
+  (∃ X, X.length = 10 ∧ X.Nodup ∧ (∀ (x : Nat), x ∈ X → 1 ≤ x ∧ x ≤ n) ∧ Oscov.score X = Oscov.s10 n) ∧
+    ∀ (X : List Nat), X.length = 10 → X.Nodup → (∀ (x : Nat), x ∈ X → 1 ≤ x ∧ x ≤ n) → Oscov.score X ≤ Oscov.s10 n
+Oscov.mem_put (v z : Nat) (l : List Nat) : z ∈ Oscov.put v l ↔ z ∈ l ∨ v = z
+Oscov.mem_row (z x : Nat) (ys l : List Nat) : z ∈ Oscov.row x ys l ↔ z ∈ l ∨ ∃ y, y ∈ ys ∧ x + y = z
+Oscov.mem_sumset (z : Nat) (xs : List Nat) : z ∈ Oscov.sumset xs ↔ ∃ u, u ∈ xs ∧ ∃ v, v ∈ xs ∧ u + v = z
+Oscov.nodup_row (x : Nat) (ys l : List Nat) (h : l.Nodup) : (Oscov.row x ys l).Nodup
+Oscov.nodup_sumset (l : List Nat) : (Oscov.sumset l).Nodup
+Oscov.bit (x y : Nat) : (1 <<< x).testBit y = true ↔ x = y
+Oscov.seen_ins (v z : Nat) (s : Oscov.Acc) : Oscov.seen (Oscov.insertSum v s) z = true ↔ Oscov.seen s z = true ∨ v = z
+Oscov.sync_ins {s : Oscov.Acc} {l : List Nat} (h : Oscov.Sync s l) (v : Nat) :
+  Oscov.Sync (Oscov.insertSum v s) (Oscov.put v l)
+Oscov.sync_row {s : Oscov.Acc} {l : List Nat} (h : Oscov.Sync s l) (x : Nat) (ys : List Nat) :
+  Oscov.Sync (Oscov.addRow x ys s) (Oscov.row x ys l)
+Oscov.sync (l : List Nat) : Oscov.Sync (Oscov.accum l) (Oscov.sumset l)
+Oscov.S53.tripleA : Oscov.repeats Oscov.A = [(75, 3)]
+Oscov.S53.tripleB : Oscov.repeats Oscov.B = [(21, 3)]
+Oscov.S53.onlyPatterns (X : List Nat) : X ∈ Oscov.S53.catalog → Oscov.pattern X = [3] ∨ Oscov.pattern X = [2, 2]
+Oscov.S53.breakdown :
+  Oscov.S53.census 47 = (2, 0) ∧
+    Oscov.S53.census 48 = (14, 6) ∧ Oscov.S53.census 49 = (42, 30) ∧ Oscov.S53.census 50 = (134, 124)
+Oscov.S53.rigidity (X : List Nat) (h : Oscov.Legal 47 X) (p : Oscov.score X = 53) :
+  X = Oscov.A ∧ Oscov.repeats X = [(75, 3)] ∨ X = Oscov.B ∧ Oscov.repeats X = [(21, 3)]
+Oscov.S53.hitE : Oscov.score Oscov.S53.E = 53 ∧ Oscov.pattern Oscov.S53.E = [2, 2]
+Oscov.S53.firstDoubleDouble :
+  (∃ X, Oscov.Legal 48 X ∧ Oscov.score X = 53 ∧ Oscov.pattern X = [2, 2]) ∧
+    ∀ (n : Nat), n < 48 → ∀ (X : List Nat), Oscov.Legal n X → Oscov.score X = 53 → Oscov.pattern X ≠ [2, 2]
+Oscov.to_fits {xs : List Nat} {b : Nat} (o : List.Pairwise (fun x1 x2 => x1 > x2) xs)
+  (h : ∀ (x : Nat), x ∈ xs → 1 ≤ x ∧ x ≤ b) : Oscov.Fits b xs
+Oscov.hitA : Oscov.score Oscov.A = 53
+Oscov.hitB : Oscov.score Oscov.B = 53
+Oscov.examples :
+  Oscov.Legal 47 Oscov.A ∧
+    Oscov.Legal 47 Oscov.B ∧ Oscov.A ≠ Oscov.B ∧ (List.map (fun x => 48 - x) Oscov.A).reverse = Oscov.B
+Oscov.S53.closure (X : List Nat) : X ∈ Oscov.S53.catalog → ¬1 ∈ X → List.map Nat.pred X ∈ Oscov.S53.catalog
+Oscov.S53.valid (X : List Nat) : X ∈ Oscov.S53.catalog → Oscov.Legal 50 X ∧ Oscov.score X = 53
+Oscov.S53.uniqueRows : Oscov.S53.catalog.Nodup
+Oscov.S53.sizes :
+  Oscov.S53.winners 47 = [Oscov.A, Oscov.B] ∧
+    (Oscov.S53.winners 48).length = 20 ∧ (Oscov.S53.winners 49).length = 72 ∧ (Oscov.S53.winners 50).length = 258
+Oscov.S53.covered (computed : Oscov.S53.check 49 9 [50] (Oscov.accum [50]) = true) (fuel y : Nat) (ys : List Nat)
+  (h : Oscov.Legal 50 (ys.reverse ++ [y])) (hi : 53 ≤ Oscov.score (ys.reverse ++ [y])) (enough : 50 ≤ fuel + y) :
+  ys.reverse ++ [y] ∈ Oscov.S53.catalog
+Oscov.S53.sound39 (b : Nat) (ys xs : List Nat) (h : Oscov.Fits b ys) (len : ys.length + xs.length = 10)
+  (ok : Oscov.small b ys.length xs (Oscov.accum xs) = true) (high : 52 ≤ Oscov.score (ys.reverse ++ xs)) : False
+Oscov.S53.avoid (computed : Oscov.small 38 9 [39] (Oscov.accum [39]) = true) (fuel y : Nat) (ys : List Nat)
+  (h : Oscov.Legal 39 (ys.reverse ++ [y])) (hi : 52 ≤ Oscov.score (ys.reverse ++ [y])) (enough : 39 ≤ fuel + y) : False
+Oscov.S53.hitD : Oscov.score Oscov.S53.D = 51
+Oscov.S53.exactLow (n : Nat) (lo : 31 ≤ n) (hi : n ≤ 39) : Oscov.Exact n 51
+Oscov.S53.classify (n : Nat) (hi : n ≤ 50) (X : List Nat) (h : Oscov.Legal n X) :
+  Oscov.score X ≤ 53 ∧ (Oscov.score X = 53 ↔ X ∈ Oscov.S53.winners n)
+Oscov.S53.complete (n : Nat) (hi : n ≤ 50) :
+  (Oscov.S53.winners n).Nodup ∧ ∀ (X : List Nat), X ∈ Oscov.S53.winners n ↔ Oscov.Legal n X ∧ Oscov.score X = 53
+Oscov.S53.exactMid (n : Nat) (lo : 40 ≤ n) (hi : n ≤ 46) : Oscov.Exact n 52
+Oscov.S53.exactHigh (n : Nat) (lo : 47 ≤ n) (hi : n ≤ 50) : Oscov.Exact n 53
+Oscov.S53.anyOrder (n : Nat) (hi : n ≤ 50) (X : List Nat) (size : X.length = 10) (distinct : X.Nodup)
+  (bounds : ∀ (x : Nat), x ∈ X → 1 ≤ x ∧ x ≤ n) :
+  Oscov.score X ≤ 53 ∧ (Oscov.score X = 53 ↔ ∃ Y, Y ∈ Oscov.S53.winners n ∧ X.Perm Y)
+Oscov.S54.closure (X : List Nat) : X ∈ Oscov.S54.catalog → ¬1 ∈ X → List.map Nat.pred X ∈ Oscov.S54.catalog
+Oscov.S54.valid (X : List Nat) : X ∈ Oscov.S54.catalog → Oscov.Legal 54 X ∧ Oscov.score X = 54
+Oscov.S54.uniqueRows : Oscov.S54.catalog.Nodup
+Oscov.S54.sizes :
+  Oscov.S54.winners 50 = [] ∧
+    Oscov.S54.winners 51 = [Oscov.S54.F, Oscov.S54.G] ∧
+      (Oscov.S54.winners 52).length = 6 ∧ (Oscov.S54.winners 53).length = 14 ∧ (Oscov.S54.winners 54).length = 36
+Oscov.S54.hitF : Oscov.score Oscov.S54.F = 54
+Oscov.S54.hitG : Oscov.score Oscov.S54.G = 54
+Oscov.S54.reflected : (List.map (fun x => 52 - x) Oscov.S54.F).reverse = Oscov.S54.G
+Oscov.S54.covered (computed : Oscov.S54.check 53 9 [54] (Oscov.accum [54]) = true) (fuel y : Nat) (ys : List Nat)
+  (h : Oscov.Legal 54 (ys.reverse ++ [y])) (hi : 54 ≤ Oscov.score (ys.reverse ++ [y])) (enough : 54 ≤ fuel + y) :
+  ys.reverse ++ [y] ∈ Oscov.S54.catalog
+Oscov.S54.classify (n : Nat) (hi : n ≤ 54) (X : List Nat) (h : Oscov.Legal n X) :
+  Oscov.score X ≤ 54 ∧ (Oscov.score X = 54 ↔ X ∈ Oscov.S54.winners n)
+Oscov.S54.complete (n : Nat) (hi : n ≤ 54) :
+  (Oscov.S54.winners n).Nodup ∧ ∀ (X : List Nat), X ∈ Oscov.S54.winners n ↔ Oscov.Legal n X ∧ Oscov.score X = 54
+Oscov.S54.anyOrder (n : Nat) (hi : n ≤ 54) (X : List Nat) (size : X.length = 10) (distinct : X.Nodup)
+  (bounds : ∀ (x : Nat), x ∈ X → 1 ≤ x ∧ x ≤ n) :
+  Oscov.score X ≤ 54 ∧ (Oscov.score X = 54 ↔ ∃ Y, Y ∈ Oscov.S54.winners n ∧ X.Perm Y)
+Oscov.S54.smaller (n : Nat) (lt : n < 51) (X : List Nat) (h : Oscov.Legal n X) : Oscov.score X ≤ 53
+Oscov.S54.previous (n : Nat) (lo : 47 ≤ n) (hi : n < 51) : Oscov.Exact n 53
+Oscov.S54.first54 :
+  (∃ X, Oscov.Legal 51 X ∧ Oscov.score X = 54) ∧
+    ∀ (n : Nat), n < 51 → ∀ (X : List Nat), Oscov.Legal n X → Oscov.score X ≤ 53
+Oscov.S54.plateau54 (n : Nat) (lo : 51 ≤ n) (hi : n ≤ 54) : Oscov.Exact n 54
+Oscov.S54.onlyTwo (X : List Nat) (h : Oscov.Legal 51 X) : Oscov.score X = 54 ↔ X = Oscov.S54.F ∨ X = Oscov.S54.G
+Oscov.S54.doubleF : Oscov.repeats Oscov.S54.F = [(93, 2)]
+Oscov.S54.doubleG : Oscov.repeats Oscov.S54.G = [(11, 2)]
+Oscov.S54.hitH : Oscov.score Oscov.S54.H = 54 ∧ Oscov.repeats Oscov.S54.H = [(6, 2)]
+Oscov.S54.noAP (X : List Nat) : X ∈ Oscov.S54.catalog → ¬Oscov.S54.AP X
+Oscov.S54.firstAP :
+  (∃ X, Oscov.Legal 55 X ∧ Oscov.score X = 54 ∧ Oscov.S54.AP X) ∧
+    ∀ (n : Nat), n < 55 → ∀ (X : List Nat), Oscov.Legal n X → Oscov.score X = 54 → ¬Oscov.S54.AP X
+Oscov.row_growth (x : Nat) (ys l : List Nat) : (Oscov.row x ys l).length ≤ l.length + ys.length
+Oscov.tri_succ (n : Nat) : Oscov.tri (n + 1) = Oscov.tri n + (n + 1)
+Oscov.growth (ys xs : List Nat) :
+  Oscov.score (ys.reverse ++ xs) + Oscov.tri xs.length ≤ Oscov.score xs + Oscov.tri (ys.length + xs.length)
+Oscov.fits_len {b : Nat} {ys : List Nat} (h : Oscov.Fits b ys) : ys.length ≤ b
+Oscov.S53.sound (b : Nat) (ys xs : List Nat) (h : Oscov.Fits b ys) (len : ys.length + xs.length = 10)
+  (ok : Oscov.S53.check b ys.length xs (Oscov.accum xs) = true) (high : 53 ≤ Oscov.score (ys.reverse ++ xs)) :
+  ys.reverse ++ xs ∈ Oscov.S53.catalog
+Oscov.S54.sound (b : Nat) (ys xs : List Nat) (h : Oscov.Fits b ys) (len : ys.length + xs.length = 10)
+  (ok : Oscov.S54.check b ys.length xs (Oscov.accum xs) = true) (high : 54 ≤ Oscov.score (ys.reverse ++ xs)) :
+  ys.reverse ++ xs ∈ Oscov.S54.catalog
+Oscov.sound55 (b : Nat) (ys xs : List Nat) (h : Oscov.Fits b ys) (len : ys.length + xs.length = 10)
+  (ok : Oscov.search55 b ys.length xs (Oscov.accum xs) = true) (high : 55 ≤ Oscov.score (ys.reverse ++ xs)) : False
+Oscov.upper55 : Oscov.Exact 55 54
+Oscov.hitRuler : Oscov.score Oscov.ruler = 55
+Oscov.cap55 (X : List Nat) (size : X.length = 10) : Oscov.score X ≤ 55
+Oscov.saturated (n : Nat) (lo : 56 ≤ n) : Oscov.Exact n 55

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this research package and the accompanying preprint."
+title: "The complete column s(10,n) of Pikhurko’s sumset function"
+authors:
+  - family-names: "de la Cuesta López"
+    given-names: "Óscar Carlos"
+version: "0.6.0"
+date-released: "2026-12-17"
+keywords:
+  - additive combinatorics
+  - sumsets
+  - Sidon sets
+  - Lean 4

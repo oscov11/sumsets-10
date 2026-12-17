@@ -1,0 +1,57 @@
+# The complete column s(10,n) of Pikhurko’s sumset function
+
+**Óscar Carlos de la Cuesta López** · OSCOV 0.6.0 · Preprint · 17 December 2026
+
+[Read the paper](paper/Sumsets_10_v06.pdf) · [Lean statement](lean/Main.lean) · [Values and counts](checks/column.csv) · [Prior work](PRIOR_ART.md)
+
+For a set of ten distinct integers in {1,…,n}, count all distinct sums x+y, allowing x=y. Write s(10,n) for the largest possible count. There are 55 unordered pairs with repetition.
+
+| n | s(10,n) |
+|---|---:|
+| 10–21 | 2n−1 |
+| 22 | 41 |
+| 23–24 | 43 |
+| 25–26 | 45 |
+| 27–29 | 47 |
+| 30 | 49 |
+| 31–39 | 51 |
+| 40–46 | 52 |
+| 47–50 | 53 |
+| 51–55 | 54 |
+| ≥56 | 55 |
+
+At n = 47 and n = 51 each optimum is unique up to reflection. The first ten-element set with 53 sums including two doubly represented sums requires 48 positions. The first with 54 sums and a three-term arithmetic progression requires 55 positions. Subtract one from the interval size to obtain the minimum diameter.
+
+This is a finite result. The asymptotic question in [Erdős problem 840](https://www.erdosproblems.com/840) remains separate. Scientific priority has not been established. The preprint awaits independent human review.
+
+## Reproduce from a fresh extraction
+
+Run the following from the directory containing this file, in Linux or WSL with Lean 4.19.0, Python 3.9+ and g++ supporting C++17 and unsigned 128-bit integers.
+
+```sh
+set -e
+sha256sum -c SHA256SUMS
+cd lean
+lake build
+lake env lean Audit.lean > audit.log
+python3 verify_audit.py
+lake env lean Statements.lean > statements.txt
+lake env lean --run Export.lean > formal.csv
+cd ..
+python3 checks/verify.py
+python3 checks/diameters.py
+python3 checks/column.py
+python3 checks/compare.py
+```
+
+[Lean verification](lean/README.md) covers the maximum for every n ≥ 10 and the catalogs at n = 47 through 54. The main result uses native evaluation, so the Lean compiler and runtime are part of the trust assumptions. See [the axiom report](lean/audit.log). [Computational checks](checks/README.md) also give full histograms through n = 55, additional counts and data for k = 4 through 10. At n = 56, 322 sets have exactly 54 sums and two have 55. The total of 324 counts sets with **at least** 54 sums.
+
+## Paper and attribution
+
+The PDF and editable LaTeX source are in paper/. Run `pdflatex Sumsets_10_v06.tex` there with standard LaTeX packages and the included figure. To regenerate the figure, use Python with ReportLab 4 and run `python3 diagram.py`.
+
+Óscar Carlos de la Cuesta López initiated the project and selected the research direction. OpenAI Codex (GPT-6) developed the implementations and Lean proofs, executed the checks, searched for references and drafted the manuscript. Please cite this version using the author, title, version, date and the location from which it was obtained.
+
+## Questions and corrections
+
+Please open a GitHub issue in this repository for references to earlier work, mathematical corrections or reproducibility questions. For a numerical discrepancy, include the interval size, the claimed score and a witness or a short command that reproduces the issue.

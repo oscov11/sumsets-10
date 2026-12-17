@@ -1,0 +1,10 @@
+Explicitly declared theorems checked 92
+No additional axiom declarations, unsafe declarations or proof placeholders in Lean sources
+Axiom-free theorems 4
+Theorems without Lean.ofReduceBool 50
+Theorems by axiom dependency, including transitive dependencies
+Classical.choice 36
+Lean.ofReduceBool 42
+Quot.sound 81
+propext 85
+PASS

@@ -1,0 +1,81 @@
+name = "oscov"
+version = "0.6.0"
+defaultTargets = ["Main"]
+
+[[lean_lib]]
+name = "Search"
+precompileModules = true
+
+[[lean_lib]]
+name = "Search53"
+precompileModules = true
+
+[[lean_lib]]
+name = "Search54"
+precompileModules = true
+
+[[lean_lib]]
+name = "Exhaust53"
+
+[[lean_lib]]
+name = "Exhaust54"
+
+[[lean_lib]]
+name = "Meaning"
+
+[[lean_lib]]
+name = "Sound"
+
+[[lean_lib]]
+name = "Sound53"
+
+[[lean_lib]]
+name = "Sound54"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "AnyOrder"
+
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "Result53"
+
+[[lean_lib]]
+name = "Result54"
+
+[[lean_lib]]
+name = "Small"
+precompileModules = true
+
+[[lean_lib]]
+name = "Low"
+
+[[lean_lib]]
+name = "Patterns"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Search55"
+precompileModules = true
+
+[[lean_lib]]
+name = "Exhaust55"
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "Search30"
+precompileModules = true
+
+[[lean_lib]]
+name = "Exhaust30"
+
+[[lean_lib]]
+name = "Lower"

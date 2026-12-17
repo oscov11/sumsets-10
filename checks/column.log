@@ -1,0 +1,7 @@
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+$ python3 checks/column.py
+PASS. 47 intervals and 220 normalized high-scoring sets.
+All exact 54 and exact 55 counts agree with the histogram through n = 55.
+n = 56. Exactly 54 = 322 Exactly 55 = 2 At least 54 = 324
+n = 56. Class counts under translations and reflection = [109, 1, 110]

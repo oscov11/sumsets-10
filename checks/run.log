@@ -1,0 +1,15 @@
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+$ python3 checks/verify.py
+summary.csv 25 rows checked
+distribution.csv 1240 rows checked
+profiles.csv 38 rows checked
+classes.csv 1155 rows checked
+PASS. 5,317,936,260 normalized subsets. Two searches agree.
+All histogram totals and first moments agree. Both Lean catalogs and source CSVs match.
+$ python3 checks/diameters.py
+PASS. 28 diameter minima, minimizer counts and witnesses checked.
+d = 0 exact [6, 11, 17, 25, 34, 44, 55] at most [6, 11, 17, 25, 34, 44, 55]
+d = 1 exact [4, 8, 13, 21, 28, 40, 50] at most [4, 8, 13, 21, 28, 40, 50]
+d = 2 exact [4, 6, 10, 16, 25, 35, 46] at most [4, 6, 10, 16, 25, 35, 46]
+d = 3 exact [3, 6, 10, 14, 19, 29, 39] at most [3, 6, 10, 14, 19, 29, 39]
