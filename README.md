@@ -2,7 +2,7 @@
 
 **Óscar Carlos de la Cuesta López** · OSCOV 0.6.0 · Preprint · 17 December 2026
 
-[Read the paper](paper/Sumsets_10_v06.pdf) · [Lean statement](lean/Main.lean) · [Values and counts](checks/column.csv) · [Prior work](PRIOR_ART.md)
+[Zenodo · DOI 10.5281/zenodo.25332818](https://doi.org/10.5281/zenodo.25332818) · [PDF](paper/Sumsets_10_v06.pdf) · [Lean statement](lean/Main.lean) · [Values and counts](checks/column.csv) · [Prior work](PRIOR_ART.md)
 
 For a set of ten distinct integers in {1,…,n}, count all distinct sums x+y, allowing x=y. Write s(10,n) for the largest possible count. There are 55 unordered pairs with repetition.
 
@@ -50,7 +50,17 @@ python3 checks/compare.py
 
 The PDF and editable LaTeX source are in paper/. Run `pdflatex Sumsets_10_v06.tex` there with standard LaTeX packages and the included figure. To regenerate the figure, use Python with ReportLab 4 and run `python3 diagram.py`.
 
-Óscar Carlos de la Cuesta López initiated the project and selected the research direction. OpenAI Codex (GPT-6) developed the implementations and Lean proofs, executed the checks, searched for references and drafted the manuscript. Please cite this version using the author, title, version, date and the location from which it was obtained.
+Óscar Carlos de la Cuesta López initiated the project and selected the research direction. OpenAI Codex (GPT-6) developed the implementations and Lean proofs, executed the checks, searched for references and drafted the manuscript.
+
+## Citation
+
+de la Cuesta López, Ó. C. (2026). *The complete column s(10,n) of Pikhurko’s sumset function* (Version 0.6.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25332818](https://doi.org/10.5281/zenodo.25332818)
+
+The [GitHub release](https://github.com/oscov11/sumsets-10/releases/tag/v0.6.0) and [Zenodo deposit](https://zenodo.org/records/25332818) contain the same preprint, verification archive and CSV. The archived release predates DOI registration. This branch adds citation and licensing information and refreshes the checksums accordingly.
+
+## Licenses
+
+The article, figures, documentation and data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code and formal proofs use the MIT License. See [LICENSES.txt](LICENSES.txt) for details.
 
 ## Questions and corrections
 
