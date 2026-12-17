@@ -1,0 +1,50 @@
+The complete column s(10,n) of Pikhurko’s sumset function
+Óscar Carlos de la Cuesta López
+OSCOV v0.6.0 · 17 December 2026
+https://github.com/oscov11/sumsets-10/releases/tag/v0.6.0
+
+This notice applies to the original material in the files distributed
+with this version, including the contents of OSCOV_sumsets_v06.zip.
+The following licenses apply to different parts of the work.
+
+Article, figures, documentation and data  |  CC BY 4.0
+-------------------------------------------------------
+The manuscript (PDF and LaTeX), figures, documentation, tables,
+CSV files, output logs and other research data are licensed under
+the Creative Commons Attribution 4.0 International License, to the
+extent that applicable rights subsist. Please credit Óscar Carlos
+de la Cuesta López, identify the work and version, link to the license
+and indicate any changes.
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code and formal proofs  |  MIT
+-------------------------------
+The Lean sources, C++ and Python programs (including the figure
+generator), and build and verification scripts are covered by the MIT
+License below. Third-party material and external dependencies remain
+subject to their respective terms.
+
+MIT License
+
+Copyright (c) 2026 Óscar Carlos de la Cuesta López
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
