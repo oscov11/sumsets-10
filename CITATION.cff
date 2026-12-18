@@ -5,8 +5,8 @@ title: "The complete column s(10,n) of Pikhurko’s sumset function"
 authors:
   - family-names: "de la Cuesta López"
     given-names: "Óscar Carlos"
-version: "0.6.0"
-date-released: "2026-12-17"
+version: "0.6.1"
+date-released: "2026-12-18"
 keywords:
   - additive combinatorics
   - sumsets

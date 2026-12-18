@@ -4,6 +4,14 @@
 
 [Zenodo · DOI 10.5281/zenodo.25332818](https://doi.org/10.5281/zenodo.25332818) · [PDF](paper/Sumsets_10_v06.pdf) · [Lean statement](lean/Main.lean) · [Values and counts](checks/column.csv) · [Prior work](PRIOR_ART.md)
 
+## v0.6.1 · Kernel-checked threshold at 51
+
+[Download the Lean supplement](supplements/v0.6.1/OSCOV_Kernel51_v061.zip) · [Scope and reproduction](supplements/v0.6.1/README.md) · 18 December 2026
+
+The supplementary proof establishes the first interval with at least 54 distinct sums without `native_decide`. The original v0.6.0 proof of the complete column still uses native evaluation. [The external computational review](EXTERNAL_REVIEW.md) applies to v0.6.0.
+
+## Finite column
+
 For a set of ten distinct integers in {1,…,n}, count all distinct sums x+y, allowing x=y. Write s(10,n) for the largest possible count. There are 55 unordered pairs with repetition.
 
 | n | s(10,n) |
@@ -24,7 +32,7 @@ At n = 47 and n = 51 each optimum is unique up to reflection. The first ten-elem
 
 This is a finite result. The asymptotic question in [Erdős problem 840](https://www.erdosproblems.com/840) remains separate. Scientific priority has not been established. The preprint awaits independent human review.
 
-## Reproduce from a fresh extraction
+## Reproduce the original column from a fresh extraction
 
 Run the following from the directory containing this file, in Linux or WSL with Lean 4.19.0, Python 3.9+ and g++ supporting C++17 and unsigned 128-bit integers.
 
