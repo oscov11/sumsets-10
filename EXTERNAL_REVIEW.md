@@ -10,6 +10,8 @@ The full catalogs for n = 48 through 54 and supplementary counts at 55 and 56 we
 
 This AI-assisted external review is not academic peer review, does not establish scientific priority, and does not resolve the asymptotic Erdős problem 840. The archived v0.6.0 preprint and its DOI remain unchanged.
 
-## Subsequent work
+## Follow-up verification of v0.6.1 · 19 December 2026
 
-[The v0.6.1 supplement](supplements/v0.6.1/README.md) addresses the kernel-only threshold at 51. The verdict above predates this supplement.
+Erdős Problem a Day reported checking all file hashes and running `reproduce.sh` successfully on its own machine for the [v0.6.1 supplement](https://doi.org/10.5281/zenodo.25385029). The reviewers confirmed the statement of `first54` and reported that both it and `first54AnyOrder` use only `propext`, `Classical.choice` and `Quot.sound`. They found no use of `native_decide` or other compiler-trust shortcuts in the supplement.
+
+The [updated review](https://erdosproblemaday.com/submission/d74hge) retains the **VERIFIED** verdict. This follow-up covers the threshold for at least 54 distinct sums at n = 51. The original full-column proof still uses native evaluation. This is a follow-up by the same AI-assisted reviewer.

@@ -8,7 +8,7 @@
 
 [Download the Lean supplement](supplements/v0.6.1/OSCOV_Kernel51_v061.zip) · [Scope and reproduction](supplements/v0.6.1/README.md) · 18 December 2026
 
-The supplementary proof establishes the first interval with at least 54 distinct sums without `native_decide`. The original v0.6.0 proof of the complete column still uses native evaluation. [The external computational review](EXTERNAL_REVIEW.md) applies to v0.6.0.
+The supplementary proof establishes the first interval with at least 54 distinct sums without `native_decide`. The original v0.6.0 proof of the complete column still uses native evaluation. On 19 December 2026, Erdős Problem a Day reported reproducing this [supplement on Zenodo](https://doi.org/10.5281/zenodo.25385029) and retained its **VERIFIED** verdict for the finite computation. [Scope of the AI-assisted review](EXTERNAL_REVIEW.md).
 
 ## Finite column
 
