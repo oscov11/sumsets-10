@@ -2,7 +2,7 @@
 
 **Óscar Carlos de la Cuesta López** · OSCOV 0.6.0 · Preprint · 17 December 2026
 
-[Zenodo · DOI 10.5281/zenodo.25332818](https://doi.org/10.5281/zenodo.25332818) · [PDF](paper/Sumsets_10_v06.pdf) · [Lean statement](lean/Main.lean) · [Values and counts](checks/column.csv) · [Prior work](PRIOR_ART.md)
+[Zenodo · DOI 10.5281/zenodo.25332818](https://doi.org/10.5281/zenodo.25332818) · [PDF](paper/Sumsets_10_v06.pdf) · [Lean statement](lean/Main.lean) · [Values and counts](checks/column.csv) · [Prior work](PRIOR_ART.md) · [Study overview in Spanish · OSCOV](https://oscardelacuesta.es/investigaciones/erdos-840/)
 
 ## v0.6.1 · Kernel-checked threshold at 51
 
