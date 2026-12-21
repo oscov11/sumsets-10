@@ -1,32 +1,30 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the open preprint on Zenodo when using this research package."
-title: "The complete column s(10,n) of Pikhurko’s sumset function"
+message: Please cite the version of the proof package used in your work.
+title: A kernel-checked proof of the ten-element sumset column
 authors:
-  - family-names: "de la Cuesta López"
-    given-names: "Óscar Carlos"
-version: "0.6.1"
-date-released: "2026-12-18"
+- family-names: de la Cuesta López
+  given-names: Óscar Carlos
+version: 0.7.0
 keywords:
-  - additive combinatorics
-  - sumsets
-  - Sidon sets
-  - Lean 4
-
-repository-code: "https://github.com/oscov11/sumsets-10"
+- additive combinatorics
+- sumsets
+- Sidon sets
+- Lean 4
+repository-code: https://github.com/oscov11/sumsets-10
 license: MIT
 preferred-citation:
   type: generic
   status: preprint
-  title: "The complete column s(10,n) of Pikhurko's sumset function"
+  title: A kernel-checked proof of the ten-element sumset column
   authors:
-    - family-names: "de la Cuesta López"
-      given-names: "Óscar Carlos"
+  - family-names: de la Cuesta López
+    given-names: Óscar Carlos
   year: 2026
-  date-published: "2026-12-17"
-  version: "0.6.0"
+  version: 0.7.0
   publisher:
-    name: "Zenodo"
-  doi: "10.5281/zenodo.25332818"
-  url: "https://zenodo.org/records/25332818"
-  notes: "Preprint, version 0.6.0. Zenodo."
+    name: Zenodo
+  notes: Verification note and accompanying Lean proofs, version 0.7.0.
+  doi: 10.5281/zenodo.25504718
+  url: https://doi.org/10.5281/zenodo.25504718
+doi: 10.5281/zenodo.25504718
